@@ -1,0 +1,36 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Claude Desktop personal config (keep example template)
+claude_desktop_config.json
+
+# Python virtual environments & caches
+env/
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Node.js & Vite build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.vite/
+*.local
+
+# Logs & OS / IDE files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

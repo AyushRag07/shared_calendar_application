@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "shared-calendar": {
+      "command": "wsl.exe",
+      "args": [
+        "-e",
+        "/usr/bin/env",
+        "BACKEND_URL=http://127.0.0.1:8000",
+        "MCP_API_TOKEN=PASTE_MCP_API_TOKEN_FROM_BACKEND_ENV",
+        "MCP_USER_A_EMAIL=USER_A_GOOGLE_EMAIL",
+        "MCP_USER_B_EMAIL=USER_B_GOOGLE_EMAIL",
+        "/home/ayushr/sharedcalendar/env/bin/python",
+        "/home/ayushr/sharedcalendar/mcp_server/server.py"
+      ]
+    }
+  }
+}
