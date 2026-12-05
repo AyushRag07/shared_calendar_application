@@ -11,7 +11,7 @@ Two Google accounts (User A and User B) collaborate on a single shared Google Ca
 | Component | URL |
 |---|---|
 | **Frontend (Vercel)** | https://shared-calendar-application.vercel.app |
-| **Backend API (Render)** | https://shared-calendar-application.onrender.com |
+| **Backend API Documentation (Swagger)** | https://shared-calendar-application.onrender.com/docs |
 | **Backend Health Check** | https://shared-calendar-application.onrender.com/health |
 
 ### Try the Application
