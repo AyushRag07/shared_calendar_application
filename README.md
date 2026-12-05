@@ -11,8 +11,14 @@ Two Google accounts (User A and User B) collaborate on a single shared Google Ca
 | Component | URL |
 |---|---|
 | **Frontend (Vercel)** | https://shared-calendar-application.vercel.app |
-| **Backend API Documentation (Swagger)** | https://shared-calendar-application.onrender.com/docs |
+| **Backend API (Render)** | https://shared-calendar-application.onrender.com |
 | **Backend Health Check** | https://shared-calendar-application.onrender.com/health |
+
+### Documentation & Guides
+
+- **[REVIEWER_GUIDE.md](REVIEWER_GUIDE.md)** — Reviewer walkthrough for signing in with two Google accounts and testing CRUD + conflicts on the live app.
+- **[MCP_SETUP.md](MCP_SETUP.md)** — Step-by-step Claude Desktop local `stdio` MCP server setup, configuration, and troubleshooting.
+- **[AI_CODE_EVALUATION_REPORT.md](AI_CODE_EVALUATION_REPORT.md)** — AI assistant usage, bugs/edge cases encountered, fixes, and automated test results.
 
 ### Try the Application
 
@@ -65,6 +71,7 @@ sharedcalendar/
 │   ├── database.py                    # MongoDB Atlas connection lifecycle
 │   ├── main.py                        # FastAPI app, /events & /mcp/events endpoints
 │   ├── suggestions.py                 # Asia/Kolkata alternative slot finder
+│   ├── tests/                         # Automated unittest unit & integration suite
 │   ├── requirements.txt               # Backend Python dependencies
 │   └── .env.example                   # Backend environment variable template
 ├── frontend/
@@ -89,7 +96,10 @@ sharedcalendar/
 │   ├── claude_desktop_config.example.json
 │   └── .env.example                   # MCP environment variable reference
 ├── .gitignore
-└── README.md
+├── AI_CODE_EVALUATION_REPORT.md
+├── MCP_SETUP.md
+├── README.md
+└── REVIEWER_GUIDE.md
 ```
 
 ---
@@ -253,6 +263,10 @@ Requires `Authorization: Bearer <MCP_API_TOKEN>` and `X-User-Email: <registered-
 ---
 
 ## MCP & Claude Desktop Setup
+
+> **Important:** The MCP server (`mcp_server/server.py`) runs **locally on your machine via `stdio`** inside Claude Desktop and communicates with the FastAPI backend REST API (`https://shared-calendar-application.onrender.com` in production, or `http://127.0.0.1:8000` locally). There is **no remotely hosted MCP server**.
+
+See **[MCP_SETUP.md](MCP_SETUP.md)** for full Claude Desktop configuration, User A / User B setup, and troubleshooting. Quick summary:
 
 1. Install the MCP server dependencies into your Python virtual environment:
    ```bash

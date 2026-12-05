@@ -69,6 +69,44 @@ class TestConflictEngine(unittest.TestCase):
             1,
         )
 
+    def test_non_overlapping_events(self):
+        existing = [
+            {
+                "id": "evt_1",
+                "summary": "Morning Sync",
+                "start": {"dateTime": "2026-12-05T10:00:00+05:30"},
+                "end": {"dateTime": "2026-12-05T11:00:00+05:30"},
+            }
+        ]
+
+        # Completely earlier same day: 08:00 - 09:00
+        self.assertEqual(
+            find_conflicts(
+                datetime(2026, 12, 5, 8, 0, tzinfo=IST),
+                datetime(2026, 12, 5, 9, 0, tzinfo=IST),
+                existing,
+            ),
+            [],
+        )
+        # Completely later same day: 14:00 - 15:00
+        self.assertEqual(
+            find_conflicts(
+                datetime(2026, 12, 5, 14, 0, tzinfo=IST),
+                datetime(2026, 12, 5, 15, 0, tzinfo=IST),
+                existing,
+            ),
+            [],
+        )
+        # Different day: Dec 6
+        self.assertEqual(
+            find_conflicts(
+                datetime(2026, 12, 6, 10, 0, tzinfo=IST),
+                datetime(2026, 12, 6, 11, 0, tzinfo=IST),
+                existing,
+            ),
+            [],
+        )
+
     def test_back_to_back_events_do_not_conflict(self):
         existing = [
             {
