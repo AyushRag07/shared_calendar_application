@@ -6,6 +6,26 @@ Two Google accounts (User A and User B) collaborate on a single shared Google Ca
 
 ---
 
+## 🌐 Live Demo
+
+| Component | URL |
+|---|---|
+| **Frontend (Vercel)** | https://shared-calendar-application.vercel.app |
+| **Backend API (Render)** | https://shared-calendar-application.onrender.com |
+| **Backend Health Check** | https://shared-calendar-application.onrender.com/health |
+
+### Try the Application
+
+1. Open the frontend using the Vercel link.
+2. Sign in using Google OAuth.
+3. Create, view, update, or delete calendar events.
+4. Sign in with the second Google account (use an incognito window) to verify shared calendar access.
+5. Try creating an overlapping event to see conflict detection and alternative time-slot suggestions.
+
+**Note:** Access to calendar operations requires an authorized Google account. The backend API is hosted separately on Render.
+
+---
+
 ## Features
 
 - **Multi-User Google OAuth 2.0 (PKCE):** Two Google accounts authenticate via Google OAuth and share one Google Calendar (`SHARED_CALENDAR_ID`).

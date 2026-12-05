@@ -13,18 +13,32 @@ USER_ENV_MAP = {
     "B": "MCP_USER_B_EMAIL",
 }
 
+
 mcp = MCPServer(
     name="shared-calendar",
     instructions=(
-        "Manage the shared Google Calendar through the FastAPI backend for two "
-        "users: User A and User B. Before the first calendar operation in a "
-        "conversation, ask 'Are you User A or User B?' unless already stated, "
-        "and pass user='A' or user='B' consistently on all tool calls. Never "
-        "assume identity or pass email addresses. Always use Asia/Kolkata "
-        "(+05:30) timezone, inspect events before editing or deleting, and "
-        "explain conflicts with owner details and alternative slots."
+        "Manage the shared Google Calendar through the FastAPI backend "
+        "for User A and User B. Before the first calendar operation, ask "
+        "whether the user is User A or User B unless already established. "
+        "Always pass the selected user as A or B. Never assume identity. "
+        "Always use Asia/Kolkata timezone. Inspect events before editing "
+        "or deleting.\n\n"
+
+        "MANDATORY CONFLICT WORKFLOW:\n"
+        "When create_event or update_event returns status='conflict', "
+        "the event has NOT been created or updated. Do not retry.\n"
+        "Read the conflicts array and explain which event conflicts, "
+        "its time in IST, and who booked it using created_by.\n"
+        "Read the alternatives array and explicitly display EVERY "
+        "alternative returned, with readable IST start and end times.\n"
+        "Present them as Option 1, Option 2, etc. Ask the user to choose.\n"
+        "Do not ask for the event title again if already provided.\n"
+        "Do not create or update anything until the user selects an option.\n"
+        "If alternatives is empty, explain that no alternatives were returned "
+        "and ask for another date or time. Never invent available slots."
     ),
 )
+
 
 
 def _resolve_user_email(user: str) -> str:
