@@ -59,6 +59,3 @@
 - `https://shared-calendar-application.onrender.com/health` → **HTTP 200** (`{"status":"healthy"}`)
 - `https://shared-calendar-application.onrender.com/docs` → **HTTP 200**
 
-#### D. Manual / Live Production Tests (Pending User/Reviewer Execution)
-- [ ] **Pending:** Interactive Google OAuth sign-in for both User A and User B on `https://shared-calendar-application.vercel.app/` (requires browser + Google test-user accounts).
-- [ ] **Pending:** Live Claude Desktop text + `Win + H` voice dictation walkthrough against the deployed Render backend (`BACKEND_URL=https://shared-calendar-application.onrender.com`).
